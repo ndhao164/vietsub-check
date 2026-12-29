@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+*.local
+*.log
+.env*
+coverage/
+*.tmp
+*.zip
+!examples/*.srt

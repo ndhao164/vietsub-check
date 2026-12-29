@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ee">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>VietSub Check – Kiểm tra và sửa phụ đề SRT, VTT miễn phí</title>
+  <meta name="description" content="Kiểm tra phụ đề tiếng Việt ngay trên trình duyệt. Tìm câu chồng thời gian, đọc quá nhanh, sót chữ Hán hoặc lệch mốc so với bản gốc. Sửa và tải lại tệp SRT, VTT.">
+  <link rel="canonical" href="https://ndhao164.github.io/vietsub-check/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:title" content="VietSub Check · Kiểm tra phụ đề SRT và VTT">
+  <meta property="og:description" content="Đối chiếu mốc thời gian, đo tốc độ đọc và sửa câu ngay trên máy. Có sẵn bài tập phụ đề Trung – Việt.">
+  <meta property="og:url" content="https://ndhao164.github.io/vietsub-check/">
+  <meta property="og:image" content="https://ndhao164.github.io/vietsub-check/preview.png">
+  <meta property="og:image:alt" content="VietSub Check với bảng thời gian và khung sửa phụ đề tiếng Việt trên cảnh sân ga">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="screen.css">
+  <script src="core.js" defer></script>
+  <script src="sample.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="open" viewBox="0 0 24 24"><path d="M3 8V5a1 1 0 0 1 1-1h5l3 3h7a2 2 0 0 1 2 2v1M3 8v10a2 2 0 0 0 2 2h14l3-9H6L4 19"/></symbol>
+  <symbol id="paste" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M8 12h8M8 16h5"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
+  <symbol id="adjust" viewBox="0 0 24 24"><path d="M3 7h7m4 0h7M3 17h3m4 0h11"/><circle cx="12" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="ok" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="revert" viewBox="0 0 24 24"><path d="M3 10h11a6 6 0 1 1 0 12H9M8 5l-5 5 5 5"/></symbol>
+  <symbol id="warning" viewBox="0 0 24 24"><path d="M12 4 2.8 20h18.4ZM12 10v4m0 3v.1"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+</svg>
+<a class="skip" href="#check">Đến bảng phụ đề</a>
+<header class="mast">
+  <div class="wrap mast-inner">
+    <div class="brand"><img src="icon.svg" width="34" height="34" alt="">VietSub Check</div>
+    <nav aria-label="Liên kết"><a href="#cach-dung">Hướng dẫn</a><a href="https://github.com/ndhao164/vietsub-check" target="_blank" rel="noopener">GitHub <svg class="ico" aria-hidden="true"><use href="#out"/></svg></a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro" aria-labelledby="title">
+    <div><h1 id="title">Kiểm tra phụ đề</h1>
+      <p class="privacy"><svg class="ico" aria-hidden="true"><use href="#lock"/></svg>Tệp SRT và VTT được xử lý ngay trên máy bạn.</p>
+    </div>
+    <div class="actions">
+      <button type="button" id="paste-btn"><svg class="ico" aria-hidden="true"><use href="#paste"/></svg>Dán nội dung</button>
+      <button type="button" id="open-btn" class="accent"><svg class="ico" aria-hidden="true"><use href="#open"/></svg>Mở phụ đề</button>
+    </div>
+  </section>
+  <noscript><p>Hãy bật JavaScript để kiểm tra tệp tại chỗ hoặc dùng phiên bản dòng lệnh trên GitHub.</p></noscript>
+  <input type="file" accept=".srt,.vtt,text/vtt,application/x-subrip" id="subs" hidden>
+  <input type="file" accept=".srt,.vtt,text/vtt,application/x-subrip" id="source" hidden>
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+  <div class="workbench" id="check">
+    <section class="sheet" aria-label="Danh sách phụ đề">
+      <header class="track-title">
+        <div class="track-id"><span class="tag" id="sample-tag">Bản mẫu</span><h2 id="filename">Chuyến tàu cuối.srt</h2></div>
+        <button type="button" id="thresholds" class="text-button"><svg class="ico" aria-hidden="true"><use href="#adjust"/></svg>Ngưỡng kiểm tra</button>
+      </header>
+      <div class="source-strip">
+        <span class="source-label" id="source-label">Bản gốc tiếng Trung</span>
+        <button type="button" id="compare" class="link-button">Đổi bản gốc</button>
+        <button type="button" id="remove-source" class="link-button">Bỏ đối chiếu</button>
+      </div>
+      <p id="source-note" class="source-note" hidden></p>
+      <div class="timeline"><div id="rail" aria-hidden="true"></div><div class="ticks" id="ticks" aria-hidden="true"></div></div>
+      <div class="filter-bar">
+        <div class="switch" role="group" aria-label="Lọc câu"><button type="button" id="all" aria-pressed="true">Tất cả <span id="total"></span></button><button type="button" id="flagged" aria-pressed="false">Cần xem <span id="count"></span></button></div>
+        <label class="search"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input type="search" id="search" aria-label="Tìm trong phụ đề" placeholder="Tìm câu thoại" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <div class="heading-row" aria-hidden="true"><span>Câu</span><span>Bắt đầu</span><span>Nội dung</span><span>CPS</span><span></span></div>
+      <div id="rows" aria-label="Chọn câu để sửa" role="group"></div>
+      <div class="pager"><button type="button" id="page-back" class="text-button" aria-label="Trang trước"><svg class="ico back" aria-hidden="true"><use href="#arrow"/></svg></button><span id="range"></span><button type="button" id="page-next" class="text-button" aria-label="Trang tiếp"><svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+      <div class="sheet-foot"><button type="button" id="undo" disabled class="text-button"><svg class="ico" aria-hidden="true"><use href="#revert"/></svg>Hoàn tác</button><span class="spacer"></span><button type="button" id="csv" class="text-button">Xuất CSV</button><button type="button" id="download" class="ink"><svg class="ico" aria-hidden="true"><use href="#save"/></svg><span id="save-text">Tải SRT</span></button></div>
+    </section>
+    <section class="inspector" id="editor" aria-labelledby="edit-label">
+      <div class="inspect-top">
+        <h2 id="edit-label" tabindex="-1">Câu 02</h2>
+        <div class="arrows"><button id="previous" type="button" aria-label="Câu trước"><svg class="ico back" aria-hidden="true"><use href="#arrow"/></svg></button><button id="next" type="button" aria-label="Câu tiếp"><svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+      </div>
+      <div class="monitor" id="monitor">
+        <img src="examples/station.webp" width="540" height="960" id="poster" alt="">
+        <span class="timecode" id="playhead"></span>
+        <div id="preview" dir="auto"></div>
+      </div>
+      <div class="measure"><span id="duration"></span><span id="speed"></span><span id="chars"></span></div>
+      <div class="checks" id="checks"></div>
+      <div id="reference"><span class="field-label">Câu gốc</span><p id="reference-text" dir="auto"></p></div>
+      <div class="times">
+        <label>Bắt đầu<input id="start" spellcheck="false" autocomplete="off" inputmode="text" aria-describedby="edit-error"></label>
+        <label>Kết thúc<input id="end" spellcheck="false" autocomplete="off" inputmode="text" aria-describedby="edit-error"></label>
+      </div>
+      <label for="dialogue">Lời thoại</label>
+      <textarea id="dialogue" maxlength="16384" rows="3" dir="auto" spellcheck="false" aria-describedby="edit-error"></textarea>
+      <div id="quick"></div>
+      <p role="alert" id="edit-error" hidden></p>
+      <div class="edit-foot"><button id="discard" type="button" class="text-button" disabled>Đặt lại</button><button type="button" id="apply" class="accent" disabled><svg class="ico" aria-hidden="true"><use href="#ok"/></svg>Lưu câu</button></div>
+      <a class="back-list" href="#check">Về danh sách phụ đề</a>
+    </section>
+  </div>
+  <aside class="tips"><span>Thả tệp vào trang để mở. Tối đa 5 MB mỗi tệp.</span><div><button type="button" class="link-button" id="practice">Nạp lại bài tập</button><button type="button" class="link-button" id="reviewed">Xem bản đã sửa</button></div></aside>
+  <section id="cach-dung" class="guide">
+    <div>
+      <h2>Cách đọc bảng kiểm tra</h2>
+      <p>Mỗi hàng là một câu phụ đề. Chọn <b>Cần xem</b> để lọc các câu bị đánh dấu. Chọn một câu để sửa, bấm <b>Lưu câu</b> rồi tải lại tệp. Bản gốc trên máy được giữ nguyên.</p>
+      <details><summary>CPS là gì?</summary><p>CPS là số ký tự hiển thị chia cho số giây của câu. Một câu 32 ký tự hiển thị 1,26 giây cần đọc khoảng 25,4 ký tự mỗi giây. Khoảng trắng trong câu được tính, dấu xuống dòng và các thẻ định dạng phổ biến được bỏ qua. Với trình duyệt hỗ trợ, mỗi cụm ký tự có dấu được tính một lần.</p></details>
+      <details><summary>Cần kiểm tra những dấu hiệu nào?</summary><p>Mặc định, công cụ đánh dấu câu vượt 17 ký tự/giây, 42 ký tự/dòng, 2 dòng hoặc ngắn hơn 0,8 giây. Bạn có thể đổi các ngưỡng theo dự án. Câu trống, thời gian ngược, phần lời chồng nhau và chữ Hán cũng được đánh dấu để bạn xem lại.</p></details>
+      <details><summary>Đối chiếu hai tệp như thế nào?</summary><p>Mở bản dịch trước, sau đó chọn bản gốc. Công cụ so mốc đầu và cuối theo thứ tự xuất hiện, bỏ qua số thứ tự được ghi trong tệp. Nếu bạn đã tách hoặc gộp câu, hãy đối chiếu lại từ vị trí hai bản bắt đầu lệch nhau. Công cụ không chấm độ chính xác của bản dịch.</p></details>
+      <details><summary>Phụ đề của tôi có được gửi đi không?</summary><p>Tệp chỉ được đọc trong bộ nhớ của trình duyệt. Bạn có thể dùng bản tải từ GitHub khi ngắt mạng. Khi đóng thẻ, các thay đổi chưa tải về sẽ mất. Tệp xuất là UTF-8. Báo cáo CSV chỉ chứa mốc thời gian, số đo và mã cảnh báo.</p></details>
+    </div>
+    <div class="exercise">
+      <h2>Ai đang đợi ai ở sân ga?</h2>
+      <p>Ở câu 2, Mai đang nói với em trai là Nam. “我在二号站台等你” có thể đúng thời gian nhưng vẫn sai vai nếu dịch thành “Em đang đợi chị”. Hãy xem kịch bản để kiểm tra phần mà số đo không thể phát hiện.</p>
+      <p>Bài tập dùng cảnh <i>Chuyến tàu cuối</i> của <a href="https://aiostudio.cloud/cong-cu-dich-phim-ai" target="_blank" rel="noopener">AIO Studio</a>. Ba câu đã được chỉnh có chủ đích để minh họa cảnh báo.</p>
+      <a href="https://aiostudio.cloud/media/mau/chuyen-tau-cuoi.zip" class="resource"><svg class="ico" aria-hidden="true"><use href="#save"/></svg>Tải 3 cảnh phim, kịch bản và 4 bản SRT <small>ZIP · 1,7 MB</small></a>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>VietSub Check</span><a href="https://github.com/ndhao164/vietsub-check/issues" target="_blank" rel="noopener">Báo lỗi trên GitHub</a></div></footer>
+<dialog id="paste-modal" aria-labelledby="paste-title">
+  <h2 id="paste-title">Dán phụ đề</h2>
+  <p>Sao chép các câu có mốc thời gian từ tệp SRT hoặc VTT.</p>
+  <label for="pasted" class="sr">Nội dung phụ đề</label><textarea id="pasted" rows="10" spellcheck="false" placeholder="1&#10;00:00:03,420 --> 00:00:06,000&#10;Chị đang đợi em ở sân ga số hai."></textarea>
+  <p id="paste-error" role="alert" hidden></p>
+  <div class="modal-actions"><button type="button" data-close>Hủy</button><button id="load-text" type="button" class="accent">Kiểm tra</button></div>
+</dialog>
+<dialog id="limit-modal" aria-labelledby="limit-title">
+  <h2 id="limit-title">Ngưỡng kiểm tra</h2>
+  <p>Đặt theo yêu cầu của dự án. Các giá trị mặc định chỉ là gợi ý để đọc soát.</p>
+  <form id="settings">
+    <label>Ký tự mỗi giây<input type="number" name="maxCps" min="1" max="100" step="0.1" required></label>
+    <label>Ký tự mỗi dòng<input type="number" name="maxChars" min="5" max="250" required></label>
+    <label>Số dòng mỗi câu<input type="number" name="maxLines" min="1" max="10" required></label>
+    <label>Thời lượng tối thiểu (giây)<input type="number" name="minSec" min="0" max="10" step="0.05" required></label>
+    <label class="han"><input type="checkbox" name="scanHan">Đánh dấu câu có chữ Hán</label>
+    <div class="modal-actions"><button type="button" class="text-button" id="defaults">Mặc định</button><button type="button" data-close>Hủy</button><button type="submit" class="accent">Áp dụng</button></div>
+  </form>
+</dialog>
+<div id="drop" hidden>Thả một tệp SRT hoặc VTT để kiểm tra</div>
+</body></html>
